@@ -3,11 +3,13 @@ import HomeLayout from "@layouts/HomeLayout.astro";
 import PageHeading from "@components/PageHeading.astro";
 import ProjectCard from "@features/projects/ProjectCard.astro";
 
+import FloppiesImg from "@assets/banners/floppies.png";
+
 import { projects } from "@data/projects";
 ---
 
 <HomeLayout title="Projects">
-  <PageHeading title="Projects" icon="projects" />
+  <PageHeading imgMeta={FloppiesImg} title="Projects" icon="projects" />
   <section class="mx-auto max-w-280 p-6">
     <p
       class="bg-section-background relative z-10 flex min-h-10 items-center justify-center gap-2 rounded-md text-center"

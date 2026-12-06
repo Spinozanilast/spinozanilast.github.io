@@ -1,75 +1,8 @@
 [
   {
-    "month": "October",
-    "daysInMonth": 31,
-    "days": [
-      {
-        "date": "2026-10-26T00:00:00.000Z",
-        "level": 2,
-        "tooltipText": "7 contributions on October 26th."
-      },
-      {
-        "date": "2026-10-27T00:00:00.000Z",
-        "level": 3,
-        "tooltipText": "10 contributions on October 27th."
-      },
-      {
-        "date": "2026-10-28T00:00:00.000Z",
-        "level": 1,
-        "tooltipText": "3 contributions on October 28th."
-      },
-      {
-        "date": "2026-10-29T00:00:00.000Z",
-        "level": 1,
-        "tooltipText": "2 contributions on October 29th."
-      },
-      {
-        "date": "2026-10-30T00:00:00.000Z",
-        "level": 1,
-        "tooltipText": "1 contribution on October 30th."
-      },
-      {
-        "date": "2026-10-31T00:00:00.000Z",
-        "level": 1,
-        "tooltipText": "3 contributions on October 31st."
-      }
-    ],
-    "fulfilled": true
-  },
-  {
     "month": "November",
     "daysInMonth": 30,
     "days": [
-      {
-        "date": "2026-11-01T00:00:00.000Z",
-        "level": 0,
-        "tooltipText": "No contributions on November 1st."
-      },
-      {
-        "date": "2026-11-02T00:00:00.000Z",
-        "level": 1,
-        "tooltipText": "2 contributions on November 2nd."
-      },
-      {
-        "date": "2026-11-03T00:00:00.000Z",
-        "level": 2,
-        "tooltipText": "6 contributions on November 3rd."
-      },
-      {
-        "date": "2026-11-04T00:00:00.000Z",
-        "level": 2,
-        "tooltipText": "7 contributions on November 4th."
-      },
-      {
-        "date": "2026-11-05T00:00:00.000Z",
-        "level": 2,
-        "tooltipText": "9 contributions on November 5th."
-      },
-      {
-        "date": "2026-11-06T00:00:00.000Z",
-        "level": 2,
-        "tooltipText": "7 contributions on November 6th."
-      },
       {
         "date": "2026-11-07T00:00:00.000Z",
         "level": 0,
@@ -157,8 +90,75 @@
       },
       {
         "date": "2026-11-24T00:00:00.000Z",
+        "level": 1,
+        "tooltipText": "1 contribution on November 24th."
+      },
+      {
+        "date": "2026-11-25T00:00:00.000Z",
         "level": 0,
-        "tooltipText": "No contributions on November 24th."
+        "tooltipText": "No contributions on November 25th."
+      },
+      {
+        "date": "2026-11-26T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on November 26th."
+      },
+      {
+        "date": "2026-11-27T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on November 27th."
+      },
+      {
+        "date": "2026-11-28T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on November 28th."
+      },
+      {
+        "date": "2026-11-29T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on November 29th."
+      },
+      {
+        "date": "2026-11-30T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on November 30th."
+      }
+    ],
+    "fulfilled": true
+  },
+  {
+    "month": "December",
+    "daysInMonth": 31,
+    "days": [
+      {
+        "date": "2026-12-01T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on December 1st."
+      },
+      {
+        "date": "2026-12-02T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on December 2nd."
+      },
+      {
+        "date": "2026-12-03T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on December 3rd."
+      },
+      {
+        "date": "2026-12-04T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on December 4th."
+      },
+      {
+        "date": "2026-12-05T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on December 5th."
+      },
+      {
+        "date": "2026-12-06T00:00:00.000Z",
+        "level": 0,
+        "tooltipText": "No contributions on December 6th."
       }
     ],
     "fulfilled": false

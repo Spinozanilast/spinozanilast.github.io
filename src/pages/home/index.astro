@@ -8,8 +8,6 @@ import PinnedNote from "@features/home/PinnedNote.astro";
 import ProjectCard from "@features/projects/ProjectCard.astro";
 import CharacterDialogWrapper from "@features/home/CharacterDialogWrapper.astro";
 import RemCylinder from "@features/home/RemCylinder.astro";
-import Keyboard from "@features/home/Keyboard.astro";
-import CardIndex from "@components/CardIndex.astro";
 import RightHand from "@features/home/RightHand";
 import SpotifyNowPlayingWidget from "@features/home/SpotifyNowPlayingWidget";
 import CountryWidget from "@features/home/CountryWidget.astro";
@@ -20,6 +18,8 @@ import SystemInfo from "@/features/home/SystemInfo.astro";
 import Button from "@components/Button.astro";
 
 import Spinozanilast from "@assets/spinozanilast.png";
+import ArtHeader from "@assets/banners/art.png";
+import FloppiesHeader from "@assets/banners/floppies.png";
 import SpinozanilastAnimation from "@assets/spinozanilast_animation.webp";
 import LeftHand from "@assets/arts/left_hand_of_two.svg";
 
@@ -152,37 +152,24 @@ import { Icon } from "astro-icon/components";
       </div>
       <SectionWithTitle
         id="projects"
-        class="h-fit max-h-none min-h-dvh w-full"
+        class="bg-level-1 mb-4 h-fit max-h-none min-h-dvh w-full rounded-md px-4 py-1"
         contentWrapperClass="inline-grid w-full place-self-center 2xl:max-w-375"
-        title="/ Projects"
+        title="Projects"
       >
+        <Image src={FloppiesHeader} alt="diskette header image" slot="image" />
         <div
           class="top-projects relative grid h-full w-full grid-cols-1 grid-rows-3 gap-4 md:grid-cols-3 md:grid-rows-1"
         >
           {projects.slice(0, 2).map((project) => <ProjectCard project={project} />)}
-          <a
-            href="/projects"
-            class="project pixel-border bg-section-background relative flex w-full items-center justify-center p-4 shadow-lg transition-transform hover:scale-[1.02]"
-          >
-            <CardIndex>+</CardIndex>
-            <div class="flex flex-col items-center gap-2 pt-8 text-center">
-              <h2
-                class="text-foreground font-departuremono text-dm-sm font-bold opacity-70"
-              >
-                And a lot more writing code
-              </h2>
-              <p class="text-foreground font-departuremono text-dm-xs opacity-60"></p>
-              <span
-                class="text-accent font-departuremono text-dm-xs underline underline-offset-2"
-              >
-                /projects
-              </span>
-            </div>
-          </a>
+          <ProjectCard isStub />
         </div>
-        <Keyboard slot="after-content" />
       </SectionWithTitle>
-      <SectionWithTitle id="art" class="snap-start" title="/ Art">
+      <SectionWithTitle
+        id="art"
+        class="bg-level-1 rounded-md px-4 py-1 [image-rendering:pixelated]"
+        title="Art"
+      >
+        <Image src={ArtHeader} alt="art header image" slot="image" />
         <LeftHand
           class="fill-accent absolute top-[50%] left-0 w-[47%] translate-y-[-50%]"
           slot="after-content"

@@ -1,6 +1,5 @@
 ---
 import DarkLightSwitcher from "@components/DarkLightSwitcher.astro";
-import ThemeColorPicker from "@components/ThemeColorPicker.astro";
 import PersonalityPopup from "@components/PersonalityPopup.astro";
 import Button from "@components/Button.astro";
 
@@ -30,12 +29,8 @@ const description =
   <head>
     <script>
       const darkLightVariant = localStorage.getItem("theme");
-      const colorSchemeVariant = localStorage.getItem("theme-accent");
       if (darkLightVariant !== null) {
         document.documentElement.dataset.theme = darkLightVariant;
-      }
-      if (colorSchemeVariant !== null) {
-        document.documentElement.dataset.color = colorSchemeVariant;
       }
     </script>
     <SEO
@@ -75,10 +70,10 @@ const description =
       name="generator"
       content={Astro.generator}
     />
+    <Font cssVariable="--font-cooper" preload />
+    <Font cssVariable="--font-signikaneg" preload />
     <Font cssVariable="--font-departure-mono" preload />
     <Font cssVariable="--font-pixelify-sans" preload />
-    <Font cssVariable="--font-extrude" preload />
-    <Font cssVariable="--font-manrope" preload />
     <Font cssVariable="--font-boldonse" preload />
   </head>
 </html>
@@ -87,7 +82,6 @@ const description =
     renderUtilitiesPanel && (
       <div class="bg-section-background rounded-xsl absolute top-1.5 right-1.5 z-10 flex flex-row gap-2 p-2">
         <DarkLightSwitcher />
-        <ThemeColorPicker />
         <PersonalityPopup />
       </div>
     )
@@ -107,9 +101,6 @@ const description =
     localStorage.getItem("theme") ||
     (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   document.documentElement.setAttribute("data-theme", theme);
-
-  const color = localStorage.getItem("color") || "red";
-  document.documentElement.setAttribute("data-color", color);
 
   const backToTopButton = document.getElementById("back-to-top");
   window.addEventListener("scroll", () => {

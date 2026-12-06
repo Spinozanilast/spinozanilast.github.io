@@ -9,13 +9,16 @@ interface Props extends HTMLAttributes<"section"> {
 }
 
 const { title, class: className, contentWrapperClass, ...attrs } = Astro.props;
+const hasImage = Astro.slots.has("image");
 ---
 
 <section
   class={cn("relative flex h-dvh max-h-dvh w-full min-w-full flex-col", className)}
   {...attrs}
 >
-  <HeaderLine title={title ?? ""} />
+  <HeaderLine title={title ?? ""}>
+    {hasImage && <slot name="image" slot="image" />}
+  </HeaderLine>
   <div class={cn("relative z-10 m-4 min-h-0 flex-1", contentWrapperClass)}>
     <slot />
   </div>

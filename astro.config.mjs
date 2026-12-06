@@ -35,7 +35,38 @@ export default defineConfig({
       },
     },
   },
+
   fonts: [
+    {
+      provider: fontProviders.local(),
+      name: "Cooper",
+      cssVariable: "--font-cooper",
+      fallbacks: ["sans-serif"],
+      options: {
+        variants: [
+          {
+            weight: "100 900",
+            style: "normal",
+            src: ["./src/assets/fonts/Cooper.woff2"],
+          },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: "SignikaNegative",
+      cssVariable: "--font-signikaneg",
+      fallbacks: ["sans-serif"],
+      options: {
+        variants: [
+          {
+            weight: "100 900",
+            style: "normal",
+            src: ["./src/assets/fonts/SignikaNegative.woff2"],
+          },
+        ],
+      },
+    },
     {
       provider: fontProviders.local(),
       name: "DepartureMono",
@@ -53,21 +84,6 @@ export default defineConfig({
     },
     {
       provider: fontProviders.local(),
-      name: "Extrude",
-      cssVariable: "--font-extrude",
-      fallbacks: ["sans-serif"],
-      options: {
-        variants: [
-          {
-            weight: "100 900",
-            style: "normal",
-            src: ["./src/assets/fonts/Extrude.woff2"],
-          },
-        ],
-      },
-    },
-    {
-      provider: fontProviders.local(),
       name: "PixelifySans",
       cssVariable: "--font-pixelify-sans",
       fallbacks: ["sans-serif"],
@@ -77,21 +93,6 @@ export default defineConfig({
             weight: "400 700",
             style: "normal",
             src: ["./src/assets/fonts/PixelifySans.woff2"],
-          },
-        ],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: "Manrope",
-      cssVariable: "--font-manrope",
-      fallbacks: ["sans-serif"],
-      options: {
-        variants: [
-          {
-            weight: "100 900",
-            style: "normal",
-            src: ["./src/assets/fonts/Manrope.woff2"],
           },
         ],
       },
