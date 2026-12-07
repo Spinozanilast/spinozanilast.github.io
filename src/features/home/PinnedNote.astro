@@ -84,12 +84,8 @@ const pinOffsets = Array.from({ length: numOfPins }, randomPinOffset);
   @reference "../../global.css";
 
   .pinned-note {
-    background-color: var(--note-background, hsl(var(--note-hue) 75% 78%));
-    transform: rotate(var(--note-rotation, 0deg));
-  }
-
-  :global([data-theme="dark"]) .pinned-note {
     background-color: var(--note-background, hsl(var(--note-hue) 40% 27%));
+    transform: rotate(var(--note-rotation, 0deg));
   }
 
   @media (width <= 768px) {

@@ -152,7 +152,7 @@ import { Icon } from "astro-icon/components";
       </div>
       <SectionWithTitle
         id="projects"
-        class="bg-level-1 mb-4 h-fit max-h-none min-h-dvh w-full rounded-md px-4 py-1"
+        class="bg-level-1 mb-4 h-fit max-h-none min-h-dvh w-full"
         contentWrapperClass="inline-grid w-full place-self-center 2xl:max-w-375"
         title="Projects"
       >
@@ -166,7 +166,7 @@ import { Icon } from "astro-icon/components";
       </SectionWithTitle>
       <SectionWithTitle
         id="art"
-        class="bg-level-1 rounded-md px-4 py-1 [image-rendering:pixelated]"
+        class="bg-level-1 [image-rendering:pixelated]"
         title="Art"
       >
         <Image src={ArtHeader} alt="art header image" slot="image" />
@@ -426,9 +426,6 @@ import { Icon } from "astro-icon/components";
 
     .folded-paper-corner {
       image-rendering: pixelated;
-    }
-
-    [data-theme="dark"] .folded-paper-corner {
       filter: brightness(0.5);
     }
 

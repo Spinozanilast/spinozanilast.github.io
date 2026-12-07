@@ -1,5 +1,4 @@
 ---
-import DarkLightSwitcher from "@components/DarkLightSwitcher.astro";
 import PersonalityPopup from "@components/PersonalityPopup.astro";
 import Button from "@components/Button.astro";
 
@@ -27,12 +26,6 @@ const description =
 <!doctype html>
 <html lang="en">
   <head>
-    <script>
-      const darkLightVariant = localStorage.getItem("theme");
-      if (darkLightVariant !== null) {
-        document.documentElement.dataset.theme = darkLightVariant;
-      }
-    </script>
     <SEO
       title={title}
       titleTemplate={`%s — ${defaultTitle}`}
@@ -81,7 +74,6 @@ const description =
   {
     renderUtilitiesPanel && (
       <div class="bg-section-background rounded-xsl absolute top-1.5 right-1.5 z-10 flex flex-row gap-2 p-2">
-        <DarkLightSwitcher />
         <PersonalityPopup />
       </div>
     )
@@ -97,11 +89,6 @@ const description =
     ↑
   </Button>
 </body><script is:inline>
-  const theme =
-    localStorage.getItem("theme") ||
-    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  document.documentElement.setAttribute("data-theme", theme);
-
   const backToTopButton = document.getElementById("back-to-top");
   window.addEventListener("scroll", () => {
     if (window.scrollY > 300) {

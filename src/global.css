@@ -68,41 +68,6 @@
 }
 
 :root {
-  --background-color: #fff5f5;
-  --section-background: #fda4af99;
-  --section-secondary: #e11d4880;
-  --actions: #0d9488;
-  --actions-background: #0d948880;
-  --popup-background: #e11d4859;
-  --wave-color: #e11d4880;
-  --logo-underline: #e11d48;
-  --logo-stroke: #2e0710;
-  --util-icon-color: #9f1239;
-  --accent-color: #e11d48;
-  --util-panel-background: #fda4af99;
-
-  /* Paper Colors */
-  --paper-background: #ffffff;
-  --paper-border: #888;
-  --paper-foreground: #1f1f1f;
-
-  --contrast-theme-background: var(--color-red-400);
-  --level-0: #ffe4e6;
-  --level-1: #fda4af;
-  --level-2: #f43f5e;
-  --level-3: var(--color-red-600);
-  --level-4: var(--color-red-800);
-
-  --standard-animation-duration: 1s;
-  --selection-color: #d01cfb;
-
-  --theme-hue-rotate: 0deg;
-  --text-color: #1f1f1f;
-  --top-accent-color: #e11d48;
-  --bottom-accent-color: #3446ff;
-}
-
-[data-theme="dark"] {
   --background-color: #141013;
   --section-background: #1f181d99;
   --section-secondary: #ff2c2080;
@@ -113,6 +78,7 @@
   --logo-underline: #ff2c20;
   --logo-stroke: #1f0000;
   --util-icon-color: #b52d0e;
+  --accent-color: #e90c00;
   --util-panel-background: #541b1b;
 
   /* Paper Colors */
@@ -120,7 +86,6 @@
   --paper-border: #555;
   --paper-foreground: white;
 
-  --accent-color: #e90c00;
   --contrast-theme-background: var(--color-amber-500);
   --level-0: #321323;
   --level-1: #6a040f;
@@ -128,9 +93,10 @@
   --level-3: #f48c06;
   --level-4: #ffba08;
 
+  --standard-animation-duration: 1s;
   --selection-color: #d01cfb;
 
-  --theme-hue-rotate: 0;
+  --theme-hue-rotate: 0deg;
   --text-color: white;
   --top-accent-color: #e90c00;
   --bottom-accent-color: #5a7bff;
@@ -154,18 +120,6 @@
 :root {
   --astro-code-color-text: var(--text-color);
   --astro-code-color-background: var(--color-primary-background);
-  --astro-code-token-constant: #0550ae;
-  --astro-code-token-string: #0a6b33;
-  --astro-code-token-comment: #656d76;
-  --astro-code-token-keyword: #cf222e;
-  --astro-code-token-parameter: #953800;
-  --astro-code-token-function: #8250df;
-  --astro-code-token-string-expression: #0a6b33;
-  --astro-code-token-punctuation: #59636e;
-  --astro-code-token-link: #0969da;
-}
-
-[data-theme="dark"] {
   --astro-code-token-constant: #79c0ff;
   --astro-code-token-string: #7ee787;
   --astro-code-token-comment: #8b949e;

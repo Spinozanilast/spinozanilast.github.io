@@ -3,7 +3,6 @@ import { Icon } from "astro-icon/components";
 
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ScrollIndicator from "@components/ScrollIndicator.astro";
-import DarkLightSwitcher from "@components/DarkLightSwitcher.astro";
 import PersonalityPopup from "@components/PersonalityPopup.astro";
 
 import fire from "@assets/sheets/fire.png";
@@ -72,16 +71,12 @@ const { title, className } = Astro.props;
         About
       </a>
     </nav>
-    <div id="mobile-theme-wrapper">
-      <DarkLightSwitcher />
-    </div>
   </div>
   <PersonalityPopup
     buttonWrapperClass="fixed top-2 left-4 z-40 rounded-md md:p-5 md:border-accent/20 md:border-2"
   />
   <div id="util-panel">
     <ScrollIndicator class="z-10 scale-75" />
-    <DarkLightSwitcher />
   </div>
   <div class="flex min-h-dvh flex-col">
     <main class={cn("mt-18 md:mt-30 h-fit flex-1", className)}>
@@ -289,10 +284,6 @@ const { title, className } = Astro.props;
     }
   }
 
-  #mobile-theme-wrapper {
-    @apply hidden;
-  }
-
   #util-panel {
     @apply bg-section-background border-accent/20 fixed top-2 right-4 z-40 flex w-fit items-center gap-2 place-self-end-safe rounded-xl border-2 p-2 pr-4 backdrop-blur-sm;
   }
@@ -400,10 +391,6 @@ const { title, className } = Astro.props;
       a.special {
         @apply hidden;
       }
-    }
-
-    #mobile-theme-wrapper {
-      @apply flex items-center justify-end gap-2 p-4 pt-0;
     }
 
     #util-panel {

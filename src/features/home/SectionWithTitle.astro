@@ -13,13 +13,19 @@ const hasImage = Astro.slots.has("image");
 ---
 
 <section
-  class={cn("relative flex h-dvh max-h-dvh w-full min-w-full flex-col", className)}
+  class={cn(
+    "relative flex h-dvh max-h-dvh w-full min-w-full flex-col p-2 rounded-md",
+    className,
+  )}
   {...attrs}
 >
-  <HeaderLine title={title ?? ""}>
+  <HeaderLine
+    classes={{ container: "bg-section-background rounded-lg" }}
+    title={title ?? ""}
+  >
     {hasImage && <slot name="image" slot="image" />}
   </HeaderLine>
-  <div class={cn("relative z-10 m-4 min-h-0 flex-1", contentWrapperClass)}>
+  <div class={cn("relative z-10 mt-2 min-h-0 flex-1", contentWrapperClass)}>
     <slot />
   </div>
   <slot name="after-content" />
