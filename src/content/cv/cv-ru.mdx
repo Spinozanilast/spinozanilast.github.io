@@ -1,14 +1,15 @@
 ---
 title: "Вадим Будчанин — CV"
-description: "Резюме Вадима Будчанина, .NET разработчика с опытом работы 2 года 7 месяцев"
+description: "Резюме Вадима Будчанина, Fullstack-разработчика (.NET / React) с опытом работы 3 года 3 месяца"
 publishedAt: 2026-07-23
-updateAt: 2026-08-28
+updateAt: 2026-12-07
 ---
 
 import Timeline from "@features/cv/Timeline.astro";
 import TimelineItem from "@features/cv/TimelineItem.astro";
 import Badge from "@components/Badge.astro";
 import BadgeGroup from "@components/BadgeGroup.astro";
+import BntuIcon from "@assets/icons/brands/bntu.svg";
 
 export const pluralRu = (n, one, few, many) => {
   const mod10 = n % 10;
@@ -18,26 +19,45 @@ export const pluralRu = (n, one, few, many) => {
   return many;
 };
 
-export const formatDuration = (startDate, endDate = new Date()) => {
+export const monthsBetween = (startDate, endDate = new Date()) => {
   const start = new Date(startDate);
   const end = new Date(endDate);
 
-const totalMonths = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth() + 1);
-
-const years = Math.floor(totalMonths / 12);
-const months = totalMonths % 12;
-
-const parts = [];
-if (years > 0) parts.push(`${years} ${pluralRu(years, "год", "года", "лет")}`);
-if (months > 0)
-parts.push(`${months} ${pluralRu(months, "месяц", "месяца", "месяцев")}`);
-
-return parts.join(" ");
+  return (
+    (end.getFullYear() - start.getFullYear()) * 12 +
+    (end.getMonth() - start.getMonth() + 1)
+  );
 };
 
-export const todayDiffMayMonths = Math.round(
-  (Date.now() - new Date("2026-05-01").getTime()) / (1000 * 60 * 60 * 24 * 30),
+export const formatDuration = (startDate, endDate = new Date()) => {
+  const totalMonths = monthsBetween(startDate, endDate);
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  const parts = [];
+  if (years > 0)
+    parts.push(`${years} ${pluralRu(years, "год", "года", "лет")}`);
+  if (months > 0)
+    parts.push(`${months} ${pluralRu(months, "месяц", "месяца", "месяцев")}`);
+
+  return parts.join(" ");
+};
+
+export const experienceMonths = {
+  current: monthsBetween("2026-05-01"),
+  bus1: monthsBetween("2026-05-01", "2026-11-30"),
+  balinaSoft2025: monthsBetween("2025-03-01", "2025-10-31"),
+  expertGarant: monthsBetween("2023-04-01", "2025-02-28"),
+};
+
+export const totalRoleMonths = Object.values(experienceMonths).reduce(
+  (total, months) => total + months,
+  0,
 );
+
+export const timeShare = (months) =>
+  Math.round((months / totalRoleMonths) * 100);
 
 # Будчанин Вадим Александрович
 
@@ -56,23 +76,25 @@ _Мужчина, 22 года, родился 25 июня 2004_
 
 **Гражданство:** Беларусь, есть разрешение на работу: Беларусь
 
-**Готов к переезду:** Брестская область, Минская область, не готов к командировкам.
+**Желаемая должность:** Fullstack-разработчик (.NET / React) · Полная занятость · Офис, удалённо или гибрид
+
+**Готов к переезду:** Брестская область, не готов к командировкам.
 
 ## Обо мне
 
-Fullstack-разработчик (.NET / React), опыт 2 года 7 месяцев.
+Fullstack-разработчик (.NET / React), опыт 3 года 3 месяца.
 
-Начинал с бэкенда, 7 месяцев полностью вёл веб-приложения: от проектирования БД до интерфейса на React. До этого 1 год 7 месяцев разрабатывал микросервисы на .NET 8: аналитика звонков, интеграция с CRM Bitrix, работа с PostgreSQL, MongoDB, RabbitMQ, gRPC. Доводил покрытие тестами до 90%, отвечал за интеграции между сервисами.
+Начинал с бэкенда, 7 месяцев полностью вёл веб-приложения: от проектирования БД до интерфейса на React. До этого 1 год 11 месяцев разрабатывал микросервисы на .NET 8: аналитика звонков, интеграция с CRM Bitrix и Slack, работа с PostgreSQL, MongoDB, RabbitMQ, gRPC. Доводил покрытие тестами до 90%, отвечал за интеграции между сервисами. Также работал над крупной монолитной ERP-системой.
 
-После прохождения военной службы (октябрь 2025 – май 2026) вернулся к backend-разработке в БалинаСофт. Сейчас сфокусирован на проектировании REST API, схемах БД и интеграциях, иногда помогаю с фронтендом (Next.js, Nuxt.js, Tailwind, Bootstrap).
+Сейчас работаю в БалинаСофт: сфокусирован на проектировании REST API, схемах БД и интеграциях, иногда помогаю с фронтендом (Next.js, Nuxt.js, Tailwind, Bootstrap).
 
 Из фронтенда уверенно работаю с React, Next.js, Tailwind. Vue и Nuxt — на уровне поддержки и доработки существующих проектов.
 
-## Опыт работы _(2 года 7 месяцев)_
+## Опыт работы _(3 года 3 месяца)_
 
 <Timeline>
 
-<TimelineItem date={`Май 2026 — настоящее время (${formatDuration("2026-05-01")})`} timePercentage={Math.round(todayDiffMayMonths/ (27 + todayDiffMayMonths) * 100)} >
+<TimelineItem date={`Май 2026 — настоящее время (${formatDuration("2026-05-01")})`} timePercentage={timeShare(experienceMonths.current)} >
 
 ### ООО БалинаСофт — _Backend-разработчик (.NET)_
 
@@ -83,12 +105,24 @@ Fullstack-разработчик (.NET / React), опыт 2 года 7 меся�
 <details>
 <summary><strong>Текущие обязанности</strong></summary>
 
-- Проектирую REST API и схемы БД (PostgreSQL, MySQL), пишу запросы через Dapper
-- Разрабатываю интеграции с внешними сервисами: оплата, email-уведомления, экспорт отчётов
+- Полный цикл разработки: от проектирования БД до деплоя и поддержки
+- Работа в небольших командах, совмещение ролей (общение с заказчиком, помощь фронтенду)
+- Проектирую REST API и схемы БД (PostgreSQL, MySQL), пишу сложные SQL-запросы через Dapper
+- Разрабатываю интеграции с внешними сервисами: онлайн-оплата, email-уведомления, экспорт отчётов в Excel
 - Реализую серверную логику админ-панелей: заказы, расписание, клиенты, роли
 - Пишу unit-тесты, настраиваю CI/CD
 - Оптимизирую запросы и время ответа API
 - Иногда помогаю с фронтендом: Next.js, Nuxt.js, Tailwind, Bootstrap
+
+</details>
+
+<details>
+<summary><strong>Проекты</strong></summary>
+
+- SaaS-платформа для бьюти-сферы
+- Сервис бронирования билетов в кино
+- Сервис объявлений с недвижимостью
+- Система управления аэропортом
 
 </details>
 
@@ -100,7 +134,36 @@ Fullstack-разработчик (.NET / React), опыт 2 года 7 меся�
 
 </TimelineItem>
 
-<TimelineItem date={`Март 2025 — Октябрь 2025 (${formatDuration("2025-03-01", "2025-10-31")})`} timePercentage={25} >
+<TimelineItem date="Май 2026 — Ноябрь 2026 (7 месяцев)" timePercentage={timeShare(experienceMonths.bus1)} >
+
+### Bus1 — _Backend-разработчик (.NET)_
+
+ОАЭ · Перевозки, логистика, склад, ВЭД
+
+В составе .NET backend-команды работал над монолитной ERP-системой, разрабатывал и поддерживал монолитное .NET-приложение [erp.holdingbp.ru](https://erp.holdingbp.ru). В системе было много всего, например:
+
+<details>
+<summary><strong>Обязанности</strong></summary>
+
+- Рейсы, места, агенты, тарифы, интеграции с внешними системами продаж
+- Отчёты: агрегация данных по рейсам, продажам и затратам; выгрузки в Excel/PDF; scheduled-отчёты
+- Уведомления с мультиканальной доставкой (email, SMS, push, мессенджеры), шаблоны и триггеры
+- Собственная система трекинга задач и затрат: учёт времени, бюджетов, статусов, привязка к сделкам, рейсам и проектам
+- Интеграции с CRM и телефонией: созвоны, контрагенты, история коммуникаций в карточке сделки
+- Работа в условиях монолитной архитектуры: модульность внутри кодовой базы, аккуратная работа с общими слоями (DAL, domain, infrastructure), миграции БД, рефакторинг legacy-участков без распила на микросервисы
+- Написание тестов, участие в code review с цепочкой прописанных ботов, настройка CI/CD
+
+</details>
+
+**Бэкенд:** <Badge variant="accent">.NET</Badge> <Badge variant="accent">ASP.NET Core</Badge> <Badge>EF Core</Badge> <Badge>NHibernate</Badge> <Badge>Hangfire</Badge>
+
+**Базы данных:** <Badge>PostgreSQL</Badge> <Badge>MySQL</Badge>
+
+**Протоколы:** <Badge variant="info">REST API</Badge> <Badge variant="info">Очереди сообщений</Badge>
+
+</TimelineItem>
+
+<TimelineItem date={`Март 2025 — Октябрь 2025 (${formatDuration("2025-03-01", "2025-10-31")})`} timePercentage={timeShare(experienceMonths.balinaSoft2025)} >
 
 ### ООО БалинаСофт — _Fullstack-разработчик_
 
@@ -148,7 +211,7 @@ Fullstack-разработчик (.NET / React), опыт 2 года 7 меся�
 
 </TimelineItem>
 
-<TimelineItem date="Август 2023 — Февраль 2025 (1 год 7 месяцев)" timePercentage={62} >
+<TimelineItem date={`Апрель 2023 — Февраль 2025 (${formatDuration("2023-04-01", "2025-02-28")})`} timePercentage={timeShare(experienceMonths.expertGarant)} >
 
 ### Эксперт Гарант, ООО "РОСТ" — _Backend-разработчик_
 
@@ -212,7 +275,12 @@ Fullstack-разработчик (.NET / React), опыт 2 года 7 меся�
 
 ## Образование
 
-[**Белорусский национальный технический университет**](https://bntu.by), Минск (2025)
+<div class="flex items-center gap-3">
+  <BntuIcon class="size-12 shrink-0" aria-hidden="true" />
+  <div class="m-0">
+    <a href="https://bntu.by"><strong>Белорусский национальный технический университет</strong></a>, Минск (2025)
+  </div>
+</div>
 
 - Факультет информационных технологий и робототехники (ФИТР)
 - Информационные системы и технологии
@@ -222,9 +290,9 @@ Fullstack-разработчик (.NET / React), опыт 2 года 7 меся�
 
 **Языки:**
 
-| 🇷🇺 Русский | 🇬🇧 Английский | 🇧🇾 Белорусский      |
-| ---------- | ------------- | ------------------- |
-| Родной     | B1 (Средний)  | C2 (В совершенстве) |
+| 🇷🇺 Русский | 🇬🇧 Английский           | 🇧🇾 Белорусский      |
+| ---------- | ----------------------- | ------------------- |
+| Родной     | B2 (Средне-продвинутый) | C2 (В совершенстве) |
 
 **Бэкенд:**
 
@@ -234,8 +302,9 @@ Fullstack-разработчик (.NET / React), опыт 2 года 7 меся�
   <Badge variant="accent">C#</Badge>
   <Badge variant="accent">Golang</Badge>
   <Badge>Entity Framework</Badge>
-  <Badge>LINQ</Badge>
-  <Badge>WPF</Badge>
+  <Badge>NHibernate</Badge>
+  <Badge>Hangfire</Badge>
+  <Badge>Quartz</Badge>
 </BadgeGroup>
 
 **Фронтенд:**
@@ -253,6 +322,7 @@ Fullstack-разработчик (.NET / React), опыт 2 года 7 меся�
 <BadgeGroup>
   <Badge>PostgreSQL</Badge>
   <Badge>MySQL</Badge>
+  <Badge>MariaDB</Badge>
   <Badge>MongoDB</Badge>
   <Badge>Redis</Badge>
 </BadgeGroup>
@@ -291,6 +361,6 @@ Fullstack-разработчик (.NET / React), опыт 2 года 7 меся�
 
 ## Дополнительная информация
 
-Вне работы увлекаюсь пиксель-артом, собираю и настраиваю Arch Linux, иногда играю в настольные игры. Ценю глубокое погружение в детали — будь то идеальный пиксель или тонкая настройка конфигов. Также создаю небольшие сайд-проекты для автоматизации рутины или упрощения жизни пользователей.
+Вне работы увлекаюсь пиксель-артом и копаюсь в Linux. Люблю занятия, где нужно копать вглубь и разбираться в деталях: в пиксель-арте важен каждый пиксель, в Linux — каждый конфиг. Из остального — прогулки, настольные игры и иногда френдслоп, чтобы просто отключить голову. Периодически делаю небольшие сайд-проекты, которые помогают автоматизировать рутину или упростить жизнь обычным пользователям.
 
 Готов обсудить, как мой опыт может усилить вашу команду.

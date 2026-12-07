@@ -1,8 +1,8 @@
 ---
 title: "Vadim Budchanin — CV"
-description: "Resume of Vadim Budchanin, .NET developer with 2 years 7 months of experience"
+description: "Resume of Vadim Budchanin, Fullstack .NET / React developer with 3 years 3 months of experience"
 publishedAt: 2026-07-23
-updateAt: 2026-08-28
+updateAt: 2026-12-07
 ---
 
 import Timeline from "@features/cv/Timeline.astro";
@@ -10,14 +10,20 @@ import TimelineItem from "@features/cv/TimelineItem.astro";
 import Image from "@features/md/Image";
 import Badge from "@components/Badge.astro";
 import BadgeGroup from "@components/BadgeGroup.astro";
+import BntuIcon from "@assets/icons/brands/bntu.svg";
 
-export const formatDuration = (startDate, endDate = new Date()) => {
+export const monthsBetween = (startDate, endDate = new Date()) => {
   const start = new Date(startDate);
   const end = new Date(endDate);
 
-  const totalMonths =
+  return (
     (end.getFullYear() - start.getFullYear()) * 12 +
-    (end.getMonth() - start.getMonth() + 1);
+    (end.getMonth() - start.getMonth() + 1)
+  );
+};
+
+export const formatDuration = (startDate, endDate = new Date()) => {
+  const totalMonths = monthsBetween(startDate, endDate);
 
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
@@ -31,9 +37,20 @@ export const formatDuration = (startDate, endDate = new Date()) => {
   return parts.join(" ");
 };
 
-export const todayDiffMayMonths = Math.round(
-  (Date.now() - new Date("2026-05-01").getTime()) / (1000 * 60 * 60 * 24 * 30),
+export const experienceMonths = {
+  current: monthsBetween("2026-05-01"),
+  bus1: monthsBetween("2026-05-01", "2026-11-30"),
+  balinaSoft2025: monthsBetween("2025-03-01", "2025-10-31"),
+  expertGarant: monthsBetween("2023-04-01", "2025-02-28"),
+};
+
+export const totalRoleMonths = Object.values(experienceMonths).reduce(
+  (total, months) => total + months,
+  0,
 );
+
+export const timeShare = (months) =>
+  Math.round((months / totalRoleMonths) * 100);
 
 # Budchanin Vadim Aleksandrovich
 
@@ -45,30 +62,32 @@ _Male, 22 years old, born June 25, 2004_
 | ----------- | ------------------------------------------------------------ |
 | 📍 Location | Minsk, Belarus                                               |
 | 📱 Phone    | +375 (33) 3787251                                            |
-| ✉️ Email    | spinozanilast@gmail.com (preferred)                           |
+| ✉️ Email    | spinozanilast@gmail.com (preferred)                          |
 | 💬 Telegram | [@spinozanilast](https://t.me/spinozanilast)                 |
 | 🐙 GitHub   | [Spinozanilast](https://github.com/Spinozanilast)            |
 | 🌐 Website  | [spinozanilast.vercel.app](https://spinozanilast.vercel.app) |
 
 **Citizenship:** Belarus (work permit: Belarus)
 
-**Relocation:** Open to Brest and Minsk regions; not available for business trips.
+**Desired role:** Fullstack Developer (.NET / React) · Full-time · On-site, remote, or hybrid
+
+**Relocation:** Open to the Brest region; not available for business trips.
 
 ## About Me
 
-Fullstack developer (.NET / React) with 2 years 7 months of experience.
+Fullstack developer (.NET / React) with 3 years 3 months of experience.
 
-Started with backend, then spent 7 months leading full-cycle web application development: from database design to React interfaces. Before that, 1 year 7 months developing microservices on .NET 8: call analytics, CRM Bitrix integration, PostgreSQL, MongoDB, RabbitMQ, gRPC. Achieved 90% test coverage, responsible for inter-service integrations.
+Started with backend, then spent 7 months fully leading web application development: from database design to React interfaces. Before that, for 1 year 11 months I developed .NET 8 microservices: call analytics, CRM Bitrix and Slack integrations, PostgreSQL, MongoDB, RabbitMQ, gRPC. Achieved 90% test coverage and was responsible for inter-service integrations. I have also worked on a large monolithic ERP system.
 
-After completing military service (October 2025 – May 2026), returned to backend development at BalinaSoft. Currently focused on REST API design, database schemas, and integrations, while occasionally assisting with frontend (Next.js, Nuxt.js, Tailwind, Bootstrap).
+Currently at BalinaSoft, focused on REST API design, database schemas, and integrations, while occasionally helping with frontend (Next.js, Nuxt.js, Tailwind, Bootstrap).
 
 On the frontend, confident with React, Next.js, and Tailwind. Vue and Nuxt — at the level of supporting and extending existing projects.
 
-## Work Experience _(2 years 7 months)_
+## Work Experience _(3 years 3 months)_
 
 <Timeline>
 
-<TimelineItem date={`May 2026 — Present (${formatDuration("2026-05-01")})`} timePercentage={Math.round(todayDiffMayMonths/ (27 + todayDiffMayMonths) * 100)} >
+<TimelineItem date={`May 2026 — Present (${formatDuration("2026-05-01")})`} timePercentage={timeShare(experienceMonths.current)} >
 
 ### OOO BalinaSoft — _Backend Developer (.NET)_
 
@@ -79,12 +98,24 @@ Returned after military service. Quickly regained context and am now handling ta
 <details>
 <summary><strong>Current responsibilities</strong></summary>
 
-- Designing REST APIs and database schemas (PostgreSQL, MySQL), writing queries via Dapper
-- Developing integrations with external services: payments, email notifications, report exports
+- Full-cycle development: from database design to deployment and support
+- Working in small teams and wearing multiple hats (client communication, frontend help)
+- Designing REST APIs and database schemas (PostgreSQL, MySQL), writing complex SQL queries via Dapper
+- Developing integrations with external services: online payments, email notifications, Excel report exports
 - Implementing server-side logic for admin panels: orders, scheduling, clients, roles
 - Writing unit tests, setting up CI/CD
 - Optimizing queries and API response times
 - Occasionally helping with frontend: Next.js, Nuxt.js, Tailwind, Bootstrap
+
+</details>
+
+<details>
+<summary><strong>Projects</strong></summary>
+
+- SaaS platform for the beauty industry
+- Cinema ticket booking service
+- Real estate classifieds service
+- Airport management system
 
 </details>
 
@@ -96,7 +127,36 @@ Returned after military service. Quickly regained context and am now handling ta
 
 </TimelineItem>
 
-<TimelineItem date={`March 2025 — October 2025 (${formatDuration("2025-03-01", "2025-10-31")})`} timePercentage={25} >
+<TimelineItem date="May 2026 — November 2026 (7 months)" timePercentage={timeShare(experienceMonths.bus1)} >
+
+### Bus1 — _Backend Developer (.NET)_
+
+UAE · Transportation & logistics
+
+Worked as part of a .NET backend team on a monolithic ERP system, developing and maintaining the monolithic .NET application [erp.holdingbp.ru](https://erp.holdingbp.ru). The system covered many areas, including:
+
+<details>
+<summary><strong>Responsibilities</strong></summary>
+
+- Flights, seats, agents, tariffs, and integrations with external sales systems
+- Reports: data aggregation across flights, sales, and costs; Excel/PDF exports; scheduled reports
+- Notifications with multi-channel delivery (email, SMS, push, messengers), templates, and triggers
+- In-house task and cost tracking: time tracking, budgets, statuses, linking to deals, flights, and projects
+- Integrations with CRM and telephony: calls, counterparties, communication history in the deal card
+- Working in a monolithic architecture: modularity within the codebase, careful work with shared layers (DAL, domain, infrastructure), database migrations, refactoring legacy areas without splitting into microservices
+- Writing tests, participating in code review with a bot-assisted pipeline, setting up CI/CD
+
+</details>
+
+**Backend:** <Badge variant="accent">.NET</Badge> <Badge variant="accent">ASP.NET Core</Badge> <Badge>EF Core</Badge> <Badge>NHibernate</Badge> <Badge>Hangfire</Badge>
+
+**Databases:** <Badge>PostgreSQL</Badge> <Badge>MySQL</Badge>
+
+**Protocols:** <Badge variant="info">REST API</Badge> <Badge variant="info">Message queues</Badge>
+
+</TimelineItem>
+
+<TimelineItem date={`March 2025 — October 2025 (${formatDuration("2025-03-01", "2025-10-31")})`} timePercentage={timeShare(experienceMonths.balinaSoft2025)} >
 
 ### OOO BalinaSoft — _Fullstack Developer_
 
@@ -144,7 +204,7 @@ Led full-cycle web application development: from requirements gathering and data
 
 </TimelineItem>
 
-<TimelineItem date={`August 2023 — February 2025 (${formatDuration("2023-08-01", "2025-02-28")})`} timePercentage={62} >
+<TimelineItem date={`April 2023 — February 2025 (${formatDuration("2023-04-01", "2025-02-28")})`} timePercentage={timeShare(experienceMonths.expertGarant)} >
 
 ### Expert Garant, OOO "ROST" — _Backend Developer_
 
@@ -207,7 +267,12 @@ Telegram bot for the quality department — access to client call analytics with
 
 ## Education
 
-[**Belarusian National Technical University**](https://bntu.by), Minsk (2025)
+<div class="flex items-center gap-3">
+  <BntuIcon class="size-12 shrink-0" aria-hidden="true" />
+  <div class="m-0">
+    <a href="https://bntu.by"><strong>Belarusian National Technical University</strong></a>, Minsk (2025)
+  </div>
+</div>
 
 - Faculty of Information Technology and Robotics (FITR)
 - Information Systems and Technologies
@@ -217,9 +282,9 @@ Telegram bot for the quality department — access to client call analytics with
 
 **Languages:**
 
-| 🇷🇺 Russian | 🇬🇧 English        | 🇧🇾 Belarusian   |
-| ---------- | ----------------- | --------------- |
-| Native     | B1 (Intermediate) | C2 (Proficient) |
+| 🇷🇺 Russian | 🇬🇧 English              | 🇧🇾 Belarusian   |
+| ---------- | ----------------------- | --------------- |
+| Native     | B2 (Upper-Intermediate) | C2 (Proficient) |
 
 **Backend:**
 
@@ -229,8 +294,9 @@ Telegram bot for the quality department — access to client call analytics with
   <Badge variant="accent">C#</Badge>
   <Badge variant="accent">Golang</Badge>
   <Badge>Entity Framework</Badge>
-  <Badge>LINQ</Badge>
-  <Badge>WPF</Badge>
+  <Badge>NHibernate</Badge>
+  <Badge>Hangfire</Badge>
+  <Badge>Quartz</Badge>
 </BadgeGroup>
 
 **Frontend:**
@@ -248,6 +314,7 @@ Telegram bot for the quality department — access to client call analytics with
 <BadgeGroup>
   <Badge>PostgreSQL</Badge>
   <Badge>MySQL</Badge>
+  <Badge>MariaDB</Badge>
   <Badge>MongoDB</Badge>
   <Badge>Redis</Badge>
 </BadgeGroup>
@@ -286,6 +353,6 @@ Telegram bot for the quality department — access to client call analytics with
 
 ## Additional Information
 
-Outside of work, I enjoy pixel art, building and configuring Arch Linux, and occasional tabletop games. I value deep dives into details — whether it's perfecting each pixel or fine-tuning system configs. I also create small side projects to automate routine tasks or make life easier for users.
+Outside of work I enjoy pixel art and tinkering with Linux. I like activities that require digging into details: in pixel art every pixel matters, in Linux every config. Otherwise — walks, tabletop games, and sometimes friendslop to switch my head off. I occasionally build small side projects that automate routine tasks or make everyday life easier for users.
 
 Ready to discuss how my experience can strengthen your team.
