@@ -28,7 +28,7 @@ export default function TableOfContents({
       e.preventDefault();
       const el = document.getElementById(slug);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        el.scrollIntoView({ behavior: "auto" });
         setActiveId(slug);
       }
     },
@@ -53,7 +53,10 @@ export default function TableOfContents({
           setActiveId(top[0]);
         }
       },
-      { rootMargin: "-80px 0px -50% 0px", threshold: 0 },
+      {
+        rootMargin: "0% 0px -90% 0px",
+        threshold: 0,
+      },
     );
 
     for (const h of headings) {
