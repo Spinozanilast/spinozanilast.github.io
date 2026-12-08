@@ -4,16 +4,6 @@
     "daysInMonth": 30,
     "days": [
       {
-        "date": "2026-11-07T00:00:00.000Z",
-        "level": 0,
-        "tooltipText": "No contributions on November 7th."
-      },
-      {
-        "date": "2026-11-08T00:00:00.000Z",
-        "level": 0,
-        "tooltipText": "No contributions on November 8th."
-      },
-      {
         "date": "2026-11-09T00:00:00.000Z",
         "level": 3,
         "tooltipText": "11 contributions on November 9th."
@@ -157,8 +147,18 @@
       },
       {
         "date": "2026-12-06T00:00:00.000Z",
+        "level": 1,
+        "tooltipText": "3 contributions on December 6th."
+      },
+      {
+        "date": "2026-12-07T00:00:00.000Z",
+        "level": 1,
+        "tooltipText": "3 contributions on December 7th."
+      },
+      {
+        "date": "2026-12-08T00:00:00.000Z",
         "level": 0,
-        "tooltipText": "No contributions on December 6th."
+        "tooltipText": "No contributions on December 8th."
       }
     ],
     "fulfilled": false

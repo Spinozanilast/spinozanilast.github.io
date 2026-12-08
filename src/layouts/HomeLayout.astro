@@ -73,7 +73,7 @@ const { title, className } = Astro.props;
     </nav>
   </div>
   <PersonalityPopup
-    buttonWrapperClass="fixed top-2 left-4 z-40 rounded-md md:p-5 md:border-accent/20 md:border-2"
+    buttonWrapperClass="fixed top-3 md:top-2 left-4 z-40 rounded-md md:p-5 md:border-accent/20 md:border-2"
   />
   <div id="util-panel">
     <ScrollIndicator class="z-10 scale-75" />
@@ -231,7 +231,7 @@ const { title, className } = Astro.props;
   }
 
   div#snake-logo-nav {
-    @apply block h-16 w-12 scale-[0.8] hue-rotate-(--theme-hue-rotate) transition-[scale];
+    @apply -ml-1.5 block h-16 w-12 scale-[0.8] hue-rotate-(--theme-hue-rotate) transition-[scale];
 
     background-image: var(--snake-texture);
     background-repeat: no-repeat;

@@ -14,26 +14,26 @@ const { title, classes } = Astro.props;
 
 <div
   class={cn(
-    "relative z-1 flex h-fit items-center justify-center lg:gap-10 gap-4 flex-wrap p-1 w-full",
+    "relative z-1 flex h-fit items-center justify-center lg:gap-10 gap-2 flex-wrap p-4 w-full",
     classes?.container,
   )}
 >
   <div class="tiled-background absolute top-0 left-0 -z-10 h-full w-full"></div>
+  {
+    Astro.slots.has("image") && (
+      <div class="h-full shrink-0 lg:h-full">
+        <slot name="image" />
+      </div>
+    )
+  }
   <h1
     class={cn(
-      "stroked text-accent lg:text-9xl text-5xl w-fit text-center font-extrabold text-nowrap italic uppercase transition-all hover:tracking-wide font-cooper",
+      "stroked text-accent lg:text-9xl text-6xl w-fit text-center font-extrabold text-nowrap italic uppercase transition-all hover:tracking-wide font-cooper",
       classes?.title,
     )}
   >
     {title}
   </h1>
-  {
-    Astro.slots.has("image") && (
-      <div class="h-1/2 shrink-0 md:h-full lg:h-full">
-        <slot name="image" />
-      </div>
-    )
-  }
   <slot name="title-extra" />
 </div>
 
