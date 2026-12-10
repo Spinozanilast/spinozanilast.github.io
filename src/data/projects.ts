@@ -26,7 +26,7 @@ export const projects: Project[] = [
       "https://raw.githubusercontent.com/Spinozanilast/Flow.Launcher.Plugin.AppsSnapshoter/refs/heads/master/snapshot.png",
     bottomBannerHtml: `
         <h1>Plugin for</h1>
-        <a href="https://www.flowlauncher.com" target="_blank" class="link arrow"><img src="https://www.flowlauncher.com/_astro/logo.0UvRGS8B_2rd06f.avif" alt="Flow launcher icon" /></a>
+        <a href="https://www.flowlauncher.com" target="_blank" class="link arrow p-2"><img src="https://www.flowlauncher.com/_astro/logo.0UvRGS8B_2rd06f.avif" alt="Flow launcher icon" /></a>
       `,
     year: "2024",
     starsCount: 4,
@@ -43,7 +43,7 @@ export const projects: Project[] = [
       "https://raw.githubusercontent.com/Spinozanilast/aseprite-assets-cli/master/www/static/logo128.png",
     bottomBannerHtml: `
         <h1>Export helper for Aseprite</h1>
-        <a href="https://www.aseprite.org" target="_blank" class="link arrow"><img src="https://raw.githubusercontent.com/aseprite/aseprite/refs/heads/main/data/icons/ase128.png" alt="Aseprite icon" /></a>
+        <a href="https://www.aseprite.org" target="_blank" class="link arrow p-2"><img src="https://raw.githubusercontent.com/aseprite/aseprite/refs/heads/main/data/icons/ase128.png" alt="Aseprite icon" /></a>
       `,
     year: "2025",
     starsCount: 2,
@@ -63,7 +63,7 @@ export const projects: Project[] = [
       `,
     bottomBannerHtml: `
         <h1>Browser extension for</h1>
-        <a href="https://store.steampowered.com" target="_blank" class="link arrow"><img src="https://store.steampowered.com/favicon.ico" alt="Steam icon" /></a>
+        <a href="https://store.steampowered.com" target="_blank" class="link arrow p-2"><img src="https://store.steampowered.com/favicon.ico" alt="Steam icon" /></a>
       `,
     year: "2026",
     siteLink: "https://wikie-website.vercel.app",
